@@ -1,0 +1,15 @@
+# ============================================================
+# BLAST — Python test dependencies
+# ============================================================
+# pytest          — Test runner
+# pytest-bdd      — BDD/Gherkin integration (B — Blueprint)
+# pytest-playwright — Playwright fixture integration (S — Stylize)
+# playwright      — Browser automation engine
+# requests        — HTTP client for bug reporting API calls
+# ============================================================
+
+pytest
+pytest-bdd
+pytest-playwright
+playwright
+requests

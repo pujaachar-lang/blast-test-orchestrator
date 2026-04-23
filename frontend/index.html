@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BLAST Test Orchestrator — AI-powered QA test generation, execution, and pipeline management for OrangeHRM" />
+  <title>BLAST Test Orchestrator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       BLAST Test Orchestrator — Embedded Styles
+       Premium dark theme with glassmorphism and micro-animations
+       ============================================================ */
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --bg-card-hover: #1c1c28;
+      --bg-input: #1a1a26;
+      --border-color: #2a2a3a;
+      --border-glow: #3b3b5c;
+      --text-primary: #e8e8f0;
+      --text-secondary: #9898b0;
+      --text-muted: #6868808;
+      --accent-blue: #6c8cff;
+      --accent-purple: #a855f7;
+      --accent-cyan: #22d3ee;
+      --accent-green: #34d399;
+      --accent-red: #f87171;
+      --accent-yellow: #fbbf24;
+      --accent-orange: #fb923c;
+      --gradient-primary: linear-gradient(135deg, #6c8cff 0%, #a855f7 50%, #22d3ee 100%);
+      --gradient-card: linear-gradient(145deg, rgba(108,140,255,0.05) 0%, rgba(168,85,247,0.03) 100%);
+      --glass-bg: rgba(22, 22, 31, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.06);
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 30px rgba(108, 140, 255, 0.15);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+    }
+
+    /* --- Animated Background --- */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 80%, rgba(108, 140, 255, 0.04) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.03) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.02) 0%, transparent 50%);
+      animation: bgShift 20s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes bgShift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(2%, -1%) rotate(1deg); }
+      66% { transform: translate(-1%, 2%) rotate(-1deg); }
+    }
+
+    /* ============ SIDEBAR ============ */
+    .sidebar {
+      width: 260px;
+      min-width: 260px;
+      height: 100vh;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 10;
+    }
+
+    .sidebar-header {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(108, 140, 255, 0.3);
+    }
+
+    .logo-text h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-text p {
+      font-size: 10px;
+      color: var(--text-secondary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all var(--transition-smooth);
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 0;
+      background: var(--gradient-primary);
+      border-radius: 0 4px 4px 0;
+      transition: height var(--transition-spring);
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
+      background: rgba(108, 140, 255, 0.06);
+    }
+
+    .nav-item.active {
+      color: var(--text-primary);
+      background: rgba(108, 140, 255, 0.1);
+      border-color: rgba(108, 140, 255, 0.15);
+    }
+
+    .nav-item.active::before {
+      height: 60%;
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* ============ MAIN CONTENT ============ */
+    .main-content {
+      flex: 1;
+      height: 100vh;
+      overflow-y: auto;
+      position: relative;
+      z-index: 5;
+    }
+
+    .main-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .main-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .main-content::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 3px;
+    }
+
+    .main-content::-webkit-scrollbar-thumb:hover {
+      background: var(--border-glow);
+    }
+
+    .page {
+      display: none;
+      padding: 40px;
+      max-width: 1100px;
+      animation: pageIn 400ms ease-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ============ BLAST PROGRESS BAR ============ */
+    .blast-progress {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 36px;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blast-progress::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-card);
+      pointer-events: none;
+    }
+
+    .blast-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .blast-step-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-input);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-secondary);
+      transition: all var(--transition-spring);
+      position: relative;
+    }
+
+    .blast-step.completed .blast-step-circle {
+      background: var(--gradient-primary);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(108, 140, 255, 0.4);
+      transform: scale(1.1);
+    }
+
+    .blast-step.active .blast-step-circle {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      box-shadow: 0 0 20px rgba(108, 140, 255, 0.25);
+      animation: stepPulse 1.5s infinite;
+    }
+
+    @keyframes stepPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(108, 140, 255, 0.25); }
+      50% { box-shadow: 0 0 30px rgba(108, 140, 255, 0.45); }
+    }
+
+    .blast-step-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: color var(--transition-smooth);
+    }
+
+    .blast-step.completed .blast-step-label,
+    .blast-step.active .blast-step-label {
+      color: var(--text-primary);
+    }
+
+    .blast-connector {
+      flex: 0.6;
+      height: 2px;
+      background: var(--border-color);
+      position: relative;
+      margin-top: -20px;
+      z-index: 1;
+      transition: background var(--transition-smooth);
+    }
+
+    .blast-connector.active {
+      background: var(--gradient-primary);
+      box-shadow: 0 0 10px rgba(108, 140, 255, 0.3);
+    }
+
+    /* ============ CARDS & SECTIONS ============ */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition-smooth);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-card);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .layer-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .layer-badge.blueprint { background: rgba(108,140,255,0.15); color: var(--accent-blue); }
+    .layer-badge.link { background: rgba(168,85,247,0.15); color: var(--accent-purple); }
+    .layer-badge.trigger { background: rgba(34,211,238,0.15); color: var(--accent-cyan); }
+
+    /* ============ FORM ELEMENTS ============ */
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      transition: all var(--transition-smooth);
+      position: relative;
+      z-index: 2;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.1);
+    }
+
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background var(--transition-fast);
+    }
+
+    .btn:hover::after {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(108, 140, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 25px rgba(108, 140, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #34d399);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(52, 211, 153, 0.3);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #f87171);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ============ CODE OUTPUT ============ */
+    .code-output {
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .code-output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .code-block {
+      width: 100%;
+      padding: 20px;
+      background: #0d0d14;
+      border: 1px solid var(--border-color);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      color: var(--accent-green);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .code-block::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .code-block::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 3px;
+    }
+
+    /* ============ STATUS & ALERTS ============ */
+    .alert {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: alertIn 300ms ease-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes alertIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .alert-success {
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: var(--accent-green);
+    }
+
+    .alert-error {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      color: var(--accent-red);
+    }
+
+    .alert-info {
+      background: rgba(108, 140, 255, 0.1);
+      border: 1px solid rgba(108, 140, 255, 0.25);
+      color: var(--accent-blue);
+    }
+
+    /* ============ DASHBOARD RUNS LIST ============ */
+    .runs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .run-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-smooth);
+    }
+
+    .run-item:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .run-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .run-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .run-time {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .run-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .status-pill.success {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-green);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+    }
+
+    .status-pill.failure {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--accent-red);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+    }
+
+    .status-pill.in_progress, .status-pill.queued, .status-pill.pending {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--accent-yellow);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background: rgba(108, 140, 255, 0.08);
+      border: 1px solid rgba(108, 140, 255, 0.15);
+      text-decoration: none;
+      transition: all var(--transition-smooth);
+    }
+
+    .link-btn:hover {
+      background: rgba(108, 140, 255, 0.15);
+      border-color: rgba(108, 140, 255, 0.3);
+    }
+
+    /* ============ BUGS LIST ============ */
+    .bugs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bug-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-smooth);
+    }
+
+    .bug-item:hover {
+      border-color: rgba(248, 113, 113, 0.3);
+      background: var(--bg-card-hover);
+    }
+
+    .bug-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bug-title {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bug-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ============ LOADING SPINNER ============ */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============ EMPTY STATE ============ */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+      position: relative;
+      z-index: 2;
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 72px;
+        min-width: 72px;
+      }
+      .sidebar-header { padding: 16px 12px; }
+      .logo-text, .nav-label, .sidebar-footer span { display: none; }
+      .nav-item { justify-content: center; padding: 12px; }
+      .page { padding: 20px; }
+      .blast-step-label { font-size: 9px; }
+    }
+
+    /* ============ COPY BUTTON ============ */
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .copy-btn:hover {
+      background: rgba(108,140,255,0.1);
+      color: var(--text-primary);
+      border-color: var(--accent-blue);
+    }
+    .copy-btn.copied {
+      color: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       SIDEBAR NAVIGATION
+       ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <h1>BLAST</h1>
+          <p>Test Orchestrator</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-page="generator" id="nav-generator" onclick="switchPage('generator')">
+        <span class="nav-icon">🧬</span>
+        <span class="nav-label">Generator</span>
+      </div>
+      <div class="nav-item" data-page="dashboard" id="nav-dashboard" onclick="switchPage('dashboard')">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </div>
+      <div class="nav-item" data-page="bugs" id="nav-bugs" onclick="switchPage('bugs')">
+        <span class="nav-icon">🐛</span>
+        <span class="nav-label">Bugs</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>API Connected</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MAIN CONTENT AREA
+       ============================================================ -->
+  <main class="main-content">
+
+    <!-- ==================== PAGE 1: GENERATOR ==================== -->
+    <section class="page active" id="page-generator">
+      <div class="page-header">
+        <h2>⚡ Test Generator</h2>
+        <p>Use AI to convert plain English test cases into Gherkin features and Playwright step definitions, then trigger CI/CD.</p>
+      </div>
+
+      <!-- BLAST Progress Bar -->
+      <div class="blast-progress" id="blast-progress">
+        <div class="blast-step" id="step-b" data-step="B">
+          <div class="blast-step-circle">B</div>
+          <span class="blast-step-label">Blueprint</span>
+        </div>
+        <div class="blast-connector" id="conn-bl"></div>
+        <div class="blast-step" id="step-l" data-step="L">
+          <div class="blast-step-circle">L</div>
+          <span class="blast-step-label">Link</span>
+        </div>
+        <div class="blast-connector" id="conn-la"></div>
+        <div class="blast-step" id="step-a" data-step="A">
+          <div class="blast-step-circle">A</div>
+          <span class="blast-step-label">Architect</span>
+        </div>
+        <div class="blast-connector" id="conn-as"></div>
+        <div class="blast-step" id="step-s" data-step="S">
+          <div class="blast-step-circle">S</div>
+          <span class="blast-step-label">Stylize</span>
+        </div>
+        <div class="blast-connector" id="conn-st"></div>
+        <div class="blast-step" id="step-t" data-step="T">
+          <div class="blast-step-circle">T</div>
+          <span class="blast-step-label">Trigger</span>
+        </div>
+      </div>
+
+      <!-- B — Blueprint: Test Case Input -->
+      <div class="card" id="card-blueprint">
+        <div class="card-title">
+          📝 Test Case Input
+          <span class="layer-badge blueprint">B — Blueprint</span>
+        </div>
+        <p class="card-subtitle">Enter a plain English test case description for OrangeHRM. AI will convert it to Gherkin.</p>
+        <textarea
+          id="testCaseInput"
+          placeholder="Example: Login to OrangeHRM with valid credentials (Admin / admin123), verify the dashboard page loads, check that the sidebar menu contains PIM, Leave, Time, Recruitment modules, then logout and verify redirect to login page."
+        ></textarea>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnGenerateFeature" onclick="generateFeature()">
+            🧬 Generate Gherkin Feature
+          </button>
+        </div>
+        <div id="featureOutput"></div>
+        <div id="featureAlert"></div>
+      </div>
+
+      <!-- L + S — Link + Stylize: Step Definitions -->
+      <div class="card" id="card-link">
+        <div class="card-title">
+          🔗 Step Definitions
+          <span class="layer-badge link">L — Link + S — Stylize</span>
+        </div>
+        <p class="card-subtitle">Generate pytest-BDD step definitions with Playwright locators and assertions from the Gherkin feature above.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnGenerateSteps" onclick="generateSteps()" disabled>
+            ⚙️ Generate Step Definitions
+          </button>
+        </div>
+        <div id="stepsOutput"></div>
+        <div id="stepsAlert"></div>
+      </div>
+
+      <!-- T — Trigger: Pipeline -->
+      <div class="card" id="card-trigger">
+        <div class="card-title">
+          🚀 Pipeline Trigger
+          <span class="layer-badge trigger">T — Trigger</span>
+        </div>
+        <p class="card-subtitle">Dispatch the GitHub Actions workflow to execute the generated tests against OrangeHRM.</p>
+        <div class="btn-group">
+          <button class="btn btn-success" id="btnTriggerPipeline" onclick="triggerPipeline()">
+            🚀 Trigger GitHub Actions
+          </button>
+        </div>
+        <div id="triggerAlert"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: DASHBOARD ==================== -->
+    <section class="page" id="page-dashboard">
+      <div class="page-header">
+        <h2>📊 Pipeline Dashboard</h2>
+        <p>Monitor the latest GitHub Actions workflow runs and their results.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔄 Workflow Runs</div>
+        <p class="card-subtitle">Last 10 runs from your GitHub Actions pipeline.</p>
+        <div class="btn-group" style="margin-bottom: 20px;">
+          <button class="btn btn-secondary" id="btnRefreshRuns" onclick="refreshRuns()">
+            🔄 Refresh Runs
+          </button>
+        </div>
+        <div id="runsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">📊</div>
+            <p>Click "Refresh Runs" to load the latest workflow runs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: BUGS ==================== -->
+    <section class="page" id="page-bugs">
+      <div class="page-header">
+        <h2>🐛 Bug Tracker</h2>
+        <p>View open GitHub Issues created automatically from test failures.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 Open Bugs</div>
+        <p class="card-subtitle">GitHub Issues with the "bug" label from automated test failures.</p>
+        <div class="btn-group" style="margin-bottom: 20px;">
+          <button class="btn btn-secondary" id="btnLoadBugs" onclick="loadBugs()">
+            🐛 Load Bugs
+          </button>
+        </div>
+        <div id="bugsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">🐛</div>
+            <p>Click "Load Bugs" to fetch open issues from GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       JAVASCRIPT — Application Logic
+       BLAST Test Orchestrator Frontend
+       All API calls target http://localhost:5000
+       ============================================================ -->
+  <script>
+    const API_BASE = 'http://localhost:5000';
+    let generatedFeature = ''; // Stores generated Gherkin for step generation
+
+    // -------------------------------------------------------
+    // Navigation: Switch between pages
+    // -------------------------------------------------------
+    function switchPage(pageName) {
+      // Deactivate all pages and nav items
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+      // Activate selected page and nav item
+      document.getElementById(`page-${pageName}`).classList.add('active');
+      document.getElementById(`nav-${pageName}`).classList.add('active');
+    }
+
+    // -------------------------------------------------------
+    // BLAST Progress Bar Control
+    // Lights up steps as they complete:
+    //   B → L → A → S → T
+    // -------------------------------------------------------
+    const blastSteps = ['b', 'l', 'a', 's', 't'];
+    const blastConnectors = ['bl', 'la', 'as', 'st'];
+
+    function setBlastStep(completedUpTo) {
+      const idx = blastSteps.indexOf(completedUpTo.toLowerCase());
+
+      blastSteps.forEach((s, i) => {
+        const el = document.getElementById(`step-${s}`);
+        el.classList.remove('completed', 'active');
+        if (i < idx + 1) {
+          el.classList.add('completed');
+        } else if (i === idx + 1) {
+          el.classList.add('active');
+        }
+      });
+
+      blastConnectors.forEach((c, i) => {
+        const el = document.getElementById(`conn-${c}`);
+        el.classList.toggle('active', i < idx + 1);
+      });
+    }
+
+    function resetBlast() {
+      blastSteps.forEach(s => {
+        document.getElementById(`step-${s}`).classList.remove('completed', 'active');
+      });
+      blastConnectors.forEach(c => {
+        document.getElementById(`conn-${c}`).classList.remove('active');
+      });
+    }
+
+    // -------------------------------------------------------
+    // B (Blueprint): Generate Gherkin Feature
+    // POST /api/generate/feature
+    // -------------------------------------------------------
+    async function generateFeature() {
+      const testCase = document.getElementById('testCaseInput').value.trim();
+      if (!testCase) {
+        showAlert('featureAlert', 'Please enter a test case description.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnGenerateFeature');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Generating...';
+      resetBlast();
+      document.getElementById('step-b').classList.add('active');
+      clearOutput('featureOutput');
+      clearAlert('featureAlert');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/generate/feature`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ testCase })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          generatedFeature = data.feature;
+          showCodeOutput('featureOutput', data.feature, `Gherkin Feature — saved to ${data.savedTo}`);
+          showAlert('featureAlert', `✅ Feature file generated and saved to ${data.savedTo}`, 'success');
+          setBlastStep('b');
+          // A (Architect) is pre-built, mark as completed too
+          setBlastStep('a');
+          document.getElementById('btnGenerateSteps').disabled = false;
+        } else {
+          showAlert('featureAlert', `❌ Error: ${data.error}`, 'error');
+        }
+      } catch (err) {
+        showAlert('featureAlert', `❌ Connection error: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🧬 Generate Gherkin Feature';
+      }
+    }
+
+    // -------------------------------------------------------
+    // L + S (Link + Stylize): Generate Step Definitions
+    // POST /api/generate/steps
+    // -------------------------------------------------------
+    async function generateSteps() {
+      if (!generatedFeature) {
+        showAlert('stepsAlert', 'Generate a Gherkin feature first.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnGenerateSteps');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Generating...';
+      clearOutput('stepsOutput');
+      clearAlert('stepsAlert');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/generate/steps`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ featureContent: generatedFeature })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showCodeOutput('stepsOutput', data.steps, `Step Definitions — saved to ${data.savedTo}`);
+          showAlert('stepsAlert', `✅ Step definitions generated and saved to ${data.savedTo}`, 'success');
+          setBlastStep('s');
+        } else {
+          showAlert('stepsAlert', `❌ Error: ${data.error}`, 'error');
+        }
+      } catch (err) {
+        showAlert('stepsAlert', `❌ Connection error: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '⚙️ Generate Step Definitions';
+      }
+    }
+
+    // -------------------------------------------------------
+    // T (Trigger): Trigger GitHub Actions Pipeline
+    // POST /api/pipeline/trigger
+    // -------------------------------------------------------
+    async function triggerPipeline() {
+      const btn = document.getElementById('btnTriggerPipeline');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Triggering...';
+      clearAlert('triggerAlert');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/pipeline/trigger`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showAlert('triggerAlert', `🚀 ${data.message}`, 'success');
+          setBlastStep('t');
+        } else {
+          showAlert('triggerAlert', `❌ Error: ${data.error}`, 'error');
+        }
+      } catch (err) {
+        showAlert('triggerAlert', `❌ Connection error: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🚀 Trigger GitHub Actions';
+      }
+    }
+
+    // -------------------------------------------------------
+    // Dashboard: Refresh Workflow Runs
+    // GET /api/pipeline/runs
+    // -------------------------------------------------------
+    async function refreshRuns() {
+      const btn = document.getElementById('btnRefreshRuns');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Loading...';
+      const container = document.getElementById('runsContainer');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/pipeline/runs`);
+        const data = await response.json();
+
+        if (data.success && data.runs.length > 0) {
+          container.innerHTML = '<div class="runs-list">' + data.runs.map(run => {
+            const statusClass = run.conclusion || run.status;
+            const statusLabel = run.conclusion
+              ? run.conclusion.charAt(0).toUpperCase() + run.conclusion.slice(1)
+              : run.status.charAt(0).toUpperCase() + run.status.slice(1);
+            const time = new Date(run.createdAt).toLocaleString();
+
+            return `
+              <div class="run-item">
+                <div class="run-info">
+                  <span class="run-name">${escapeHtml(run.name)}</span>
+                  <span class="run-time">🕐 ${time}</span>
+                </div>
+                <div class="run-actions">
+                  <span class="status-pill ${statusClass}">${getStatusIcon(statusClass)} ${statusLabel}</span>
+                  <a href="${run.url}" target="_blank" rel="noopener" class="link-btn">View ↗</a>
+                </div>
+              </div>
+            `;
+          }).join('') + '</div>';
+        } else if (data.success) {
+          container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No workflow runs found.</p></div>';
+        } else {
+          container.innerHTML = `<div class="alert alert-error">❌ ${data.error}</div>`;
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="alert alert-error">❌ Connection error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🔄 Refresh Runs';
+      }
+    }
+
+    // -------------------------------------------------------
+    // Bugs: Load Bug Issues
+    // GET /api/bugs/list
+    // -------------------------------------------------------
+    async function loadBugs() {
+      const btn = document.getElementById('btnLoadBugs');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Loading...';
+      const container = document.getElementById('bugsContainer');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/bugs/list`);
+        const data = await response.json();
+
+        if (data.success && data.bugs.length > 0) {
+          container.innerHTML = '<div class="bugs-list">' + data.bugs.map(bug => {
+            const time = new Date(bug.createdAt).toLocaleString();
+            return `
+              <div class="bug-item">
+                <div class="bug-info">
+                  <span class="bug-title">${escapeHtml(bug.title)}</span>
+                  <div class="bug-meta">
+                    <span>🏷️ #${bug.id}</span>
+                    <span>🕐 ${time}</span>
+                    <span>📌 ${bug.state}</span>
+                  </div>
+                </div>
+                <a href="${bug.url}" target="_blank" rel="noopener" class="link-btn">View Issue ↗</a>
+              </div>
+            `;
+          }).join('') + '</div>';
+        } else if (data.success) {
+          container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🎉</div><p>No open bugs found. All tests passing!</p></div>';
+        } else {
+          container.innerHTML = `<div class="alert alert-error">❌ ${data.error}</div>`;
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="alert alert-error">❌ Connection error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🐛 Load Bugs';
+      }
+    }
+
+    // -------------------------------------------------------
+    // Helper: Show code output with copy button
+    // -------------------------------------------------------
+    function showCodeOutput(containerId, code, title) {
+      const container = document.getElementById(containerId);
+      const uid = 'code-' + Math.random().toString(36).substr(2, 8);
+      container.innerHTML = `
+        <div class="code-output">
+          <div class="code-output-header">
+            <span>${escapeHtml(title)}</span>
+            <button class="copy-btn" onclick="copyCode('${uid}', this)">📋 Copy</button>
+          </div>
+          <pre class="code-block" id="${uid}">${escapeHtml(code)}</pre>
+        </div>
+      `;
+    }
+
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add('copied');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = '📋 Copy';
+        }, 2000);
+      });
+    }
+
+    // -------------------------------------------------------
+    // Helper: Show alert messages
+    // -------------------------------------------------------
+    function showAlert(containerId, message, type) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+    }
+
+    function clearAlert(containerId) {
+      document.getElementById(containerId).innerHTML = '';
+    }
+
+    function clearOutput(containerId) {
+      document.getElementById(containerId).innerHTML = '';
+    }
+
+    // -------------------------------------------------------
+    // Helper: Get status icon for workflow runs
+    // -------------------------------------------------------
+    function getStatusIcon(status) {
+      const icons = {
+        success: '✅',
+        failure: '❌',
+        cancelled: '⛔',
+        in_progress: '🔄',
+        queued: '⏳',
+        pending: '⏳'
+      };
+      return icons[status] || '❓';
+    }
+
+    // -------------------------------------------------------
+    // Helper: Escape HTML to prevent XSS
+    // -------------------------------------------------------
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // -------------------------------------------------------
+    // Health check on load
+    // -------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch(`${API_BASE}/`);
+        if (res.ok) {
+          console.log('[BLAST] Backend connected.');
+        }
+      } catch {
+        console.warn('[BLAST] Backend not reachable at', API_BASE);
+        document.querySelector('.status-dot').style.background = 'var(--accent-red)';
+        document.querySelector('.status-badge span:last-child').textContent = 'API Offline';
+      }
+    });
+  </script>
+</body>
+</html>

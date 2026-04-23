@@ -1,0 +1,64 @@
+# ============================================================
+# BLAST Layer: T (Trigger)
+# ============================================================
+# GitHub Actions workflow for running Playwright + pytest-BDD tests
+# Triggered via:
+#   - workflow_dispatch (manual / REST API dispatch)
+#   - push to tests/** directory
+# ============================================================
+
+name: BLAST - Run Playwright Tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tests/**'
+
+jobs:
+  run-tests:
+    name: Execute BLAST Test Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Setup Python 3.11
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Step 3: Install Python dependencies
+      - name: Install Python dependencies
+        run: pip install -r tests/requirements.txt
+
+      # Step 4: Install Playwright browsers
+      - name: Install Playwright Chromium
+        run: playwright install chromium --with-deps
+
+      # Step 5: Run pytest (continue on error to capture results)
+      - name: Run BLAST test suite
+        continue-on-error: true
+        run: |
+          cd tests && pytest --tb=short -v 2>&1 | tee test-results.txt
+
+      # Step 6: Upload failure screenshots as artifact
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-screenshots
+          path: tests/screenshots/
+          if-no-files-found: ignore
+
+      # Step 7: Upload test results as artifact
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: tests/test-results.txt
+          if-no-files-found: ignore
